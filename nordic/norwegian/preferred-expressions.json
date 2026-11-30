@@ -1,0 +1,34 @@
+[
+  {
+    "expression": "/*#𝙽𝚘𝚛𝚍𝚒𝚌 𝚁𝚎𝚕𝚎𝚊𝚜𝚎𝚜 v1.0.0 [github.com/SelNordic/SEL_Nordic]*/ []",
+    "enabled": true
+  },
+  {
+    "expression": "/*#Nordic → Rest. Uses \"Stream Expressions\" in Sort Order*/ []",
+    "enabled": true
+  },
+  {
+    "expression": "/*NO Multi*/ negate(type(uncached(streams),'debrid'), rseMatched(streams, 'NO Multi'))",
+    "enabled": true
+  },
+  {
+    "expression": "/*SE/DK Multi*/ negate(type(uncached(streams),'debrid'), rseMatched(streams, 'SE/DK Multi'))",
+    "enabled": true
+  },
+  {
+    "expression": "/*NO Subs*/ negate(type(uncached(streams),'debrid'), rseMatched(streams, 'NO Subs'))",
+    "enabled": true
+  },
+  {
+    "expression": "/*SE/DK Subs*/ negate(type(uncached(streams),'debrid'), rseMatched(streams, 'SE/DK Subs'))",
+    "enabled": true
+  },
+  {
+    "expression": "/*Priority Group*/ negate(type(uncached(streams),'debrid'), rseMatched(streams, 'Priority Group'))",
+    "enabled": true
+  },
+  {
+    "expression": "/*Nordic Dub*/ negate(type(uncached(streams),'debrid'), rseMatched(streams, 'Nordic Dub'))",
+    "enabled": true
+  }
+]
