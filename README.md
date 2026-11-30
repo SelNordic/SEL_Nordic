@@ -15,7 +15,7 @@ Everything else comes from
 quality tiers and formatter.
 
 Nothing from upstream is forked. Each template is a snapshot of Tamtaro's template with a small patch,
-rebuilt with `build/build_template.py`. Vidhin's regexes and
+and is [rebuilt automatically](#automatic-updates) when Tamtaro's changes. Vidhin's regexes and
 Tamtaro's SELs still load from their own synced URLs.
 
 ## Ranking
@@ -127,7 +127,16 @@ To add coverage, add release names to [`tests/cases.json`](tests/cases.json) wit
 each version, then run `python3 tests/test_regexes.py --update`. The Python test evaluates the generated
 expressions with a small interpreter, not AIOStreams' own parser.
 
-There's no automatic rebuild yet: rerun the commands above to pick up a new Tamtaro template.
+### Automatic updates
+
+A [GitHub Actions workflow](.github/workflows/build.yml) checks Tamtaro's template every 6 hours and on
+every push. If it changed, the workflow rebuilds all three templates, runs the tests and publishes the
+result. The version goes up even when Tamtaro changes the template without a new version, so AIOStreams
+can offer the update. You still need to import the new template to use it.
+
+If an update doesn't fit the patch, a regex that the junk rules use is renamed, or a test fails, the run
+fails and the published templates stay as they are until it's fixed. GitHub turns off schedules after 60
+days without activity, so the workflow adds an empty commit if there hasn't been one for 45 days.
 
 ### Release groups
 

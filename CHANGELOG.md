@@ -1,10 +1,10 @@
 # Changelog
 
 Upstream changes to the base template are in
-[Tamtaro's changelog](https://github.com/Tam-Taro/SEL-Filtering-and-Sorting/blob/main/CHANGELOG.md).
-Rebuilding the templates picks them up. AIOStreams only accepts plain `X.Y.Z` versions, so template versions
+[Tamtaro's changelog](https://github.com/Tam-Taro/SEL-Filtering-and-Sorting/blob/main/CHANGELOG.md)
+and are picked up automatically. AIOStreams only accepts plain `X.Y.Z` versions, so template versions
 are Tamtaro's with a two-digit revision added to the last number: Tamtaro 3.2.13 + revision 1 =
-**3.2.1301**.
+**3.2.1301**. Automatic updates aren't listed here.
 
 ## Template 3.2.1302
 

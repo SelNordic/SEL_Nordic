@@ -1,0 +1,58 @@
+name: Update from Tamtaro
+
+# Rebuilds everything from Tamtaro's latest template, and publishes the result
+# if something changed and every check and test passes. Otherwise the run fails
+# and the published files stay as they are. GitHub can't start a run when
+# someone else's repo changes, so this checks every 6 hours.
+on:
+  schedule:
+    - cron: '23 */6 * * *'
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Generate the Nordic files
+        run: python3 build/nordic.py
+      - name: Build the templates from Tamtaro's latest
+        run: python3 build/build_template.py
+      - name: Test versions
+        run: python3 tests/test_versions.py
+      - name: Test rankings
+        run: python3 tests/test_regexes.py
+      - name: Test regexes in Node (the engine AIOStreams uses)
+        run: node tests/test_regexes.mjs
+
+      - name: Publish
+        env:
+          EVENT: ${{ github.event_name }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add nordic template
+          if ! git diff --cached --quiet; then
+            version=$(python3 -c "import json; print(json.load(open('template/norwegian.json'))[0]['metadata']['version'])")
+            git commit -m "Update templates to $version"
+            git push origin HEAD:main
+          elif [ "$EVENT" = schedule ] && [ $(( $(date +%s) - $(git log -1 --format=%ct) )) -gt $(( 45 * 86400 )) ]; then
+            # GitHub turns off schedules after 60 days without repo activity.
+            git commit --allow-empty -m "Keep the update schedule active"
+            git push origin HEAD:main
+          else
+            echo "Already up to date."
+          fi
