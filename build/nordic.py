@@ -20,7 +20,7 @@ import pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / 'nordic'
-VERSION = '1.0.0'
+VERSION = '1.1.0'
 
 # ---------------------------------------------------------------------------
 # Building blocks
@@ -205,21 +205,52 @@ def subtitles(language):
 # ---------------------------------------------------------------------------
 # Profiles
 # ---------------------------------------------------------------------------
-# Priority groups are hand-picked (not PreDB-derived) and get a bonus even for
-# dubs, so each profile needs its own list. Names in `priority_shared` are also
-# used by unrelated non-Nordic groups (e.g. Liar.S01E06...-PANDEMONiUM), so
-# those need a Nordic marker too. A profile with neither has no priority tier.
+# Group tiers, like Vidhin's English T1/T2/T3. Tamtaro sorts by resolution and
+# source before score, so a tier only decides between releases of the same
+# resolution and source.
+#   T1/T2  hand-picked groups. They get a large bonus even without a language
+#          tag, and have their own "Priority Group" sort bucket.
+#   T3     scene WEB groups that tag a Nordic language on everything. Only a
+#          small bonus, so they don't join the priority bucket.
+# Scene groups that release HDTV, SD or mostly sports (ALTiTV, NORPiLT, SKRiTT,
+# TvNORGE, CCCAM, sweHD, DiViSiON, FELTET, FRiSPARK, iMCARE) get no tier;
+# Tamtaro already ranks those sources lower. Names in SHARED_NAME_GROUPS are
+# also used by unrelated non-Nordic groups (e.g. Liar.S01E06...-PANDEMONiUM),
+# so they need a Nordic marker too.
+GROUP_SCORES = {'T1': 10000, 'T2': 9900, 'T3': 1000}
+PRIORITY_TIERS = ('T1', 'T2')
+T1_GROUPS = ['CiUHD', 'EGEN', 'NORViNE']
+T2_GROUPS = ['DUMMESCHWEDEN', 'GRANiTEN', 'VideoGod', 'YOLAND']
+T3_GROUPS = [
+    # Norwegian
+    'ANKERHANSEN', 'BAKFYLLA', 'CURRYKETCHUP', 'ELIMINERING', 'HENRETTELSE', 'KOSEKVELD', 'LEiEFiLM',
+    'LUSEKOFTA', 'NORKiDS', 'NORSTREAM', 'PRUTTEGUTT', 'SMAAPLUKK', 'WAEGGA',
+    # Swedish
+    'AVRATTNING', 'DECAPiTATiON', 'NORUSH', 'OLLONBORRE', 'SWEKiDS',
+    # Danish
+    'BALLIN', 'DANES', 'DKD', 'DKiDS', 'HYGGE', 'INDKAST', 'SKANK', 'TVBYEN',
+    # Norwegian and Swedish
+    'EXEKVERING',
+]
+SHARED_NAME_GROUPS = ['PANDEMONiUM', 'RARE']  # T3 in every version
+
+
+def _tiers(t2_extra):
+    """A version's group tiers. Groups promoted to T2 leave T3."""
+    return {
+        'T1': T1_GROUPS,
+        'T2': sorted(T2_GROUPS + t2_extra, key=str.lower),
+        'T3': [g for g in T3_GROUPS if g not in t2_extra],
+    }
+
+
+# BARNEFiLM only releases Norwegian dubs, so it's only a priority group in the
+# Norwegian version. OLLONBORRE and BALLIN are the strongest current scene
+# groups in their own language (1080p/2160p WEB, active in 2026).
 PROFILES = {
-    'norwegian': {
-        'language': 'Norwegian',
-        'priority': [
-            'BARNEFiLM', 'CiUHD', 'DUMMESCHWEDEN', 'EGEN', 'GRANiTEN', 'NORViNE',
-            'VideoGod', 'YOLAND',
-        ],
-        'priority_shared': ['PANDEMONiUM', 'RARE'],
-    },
-    'swedish': {'language': 'Swedish', 'priority': [], 'priority_shared': []},
-    'danish': {'language': 'Danish', 'priority': [], 'priority_shared': []},
+    'norwegian': {'language': 'Norwegian', 'groups': _tiers(['BARNEFiLM'])},
+    'swedish': {'language': 'Swedish', 'groups': _tiers(['OLLONBORRE'])},
+    'danish': {'language': 'Danish', 'groups': _tiers(['BALLIN'])},
 }
 
 REPO_NAME = 'SelNordic/SEL_Nordic'
@@ -257,12 +288,9 @@ for _name, _lang in LANGUAGES.items():
     ]
 REGEXES.append({'name': 'Mixed Nordic Groups', 'pattern': js(group(*MIXED_GROUPS))})
 for _profile in PROFILES.values():
-    for _key, _suffix in (('priority', ''), ('priority_shared', ' (Shared Name)')):
-        if _profile[_key]:
-            REGEXES.append({
-                'name': f'{_profile["language"]} Priority Groups{_suffix}',
-                'pattern': js(group(*_profile[_key])),
-            })
+    for _tier, _groups in _profile['groups'].items():
+        REGEXES.append({'name': f'{_profile["language"]} Group {_tier}', 'pattern': js(group(*_groups))})
+REGEXES.append({'name': 'Shared Name Groups', 'pattern': js(group(*SHARED_NAME_GROUPS))})
 for r in REGEXES:
     r['score'] = 0
 
@@ -317,7 +345,7 @@ NOT_FOREIGN = "negate(regexMatched(streams, 'Foreign Version'), {})"
 # {stream.rseMatched} and are what the preferred expressions below refer to.
 #
 # Upstream scores add up (Atmos alone is 5000), so score gaps can't enforce the
-# tier order. The preferred expressions do that. The group bonus is 10000, as
+# tier order. The preferred expressions do that. The T1 group bonus is 10000, as
 # for upstream's French and PT-BR groups, so it outweighs audio/tier scores.
 # ---------------------------------------------------------------------------
 def tier_names(profile):
@@ -328,8 +356,17 @@ def tier_names(profile):
     return [f'{main_code} Multi', f'{other} Multi', f'{main_code} Subs', f'{other} Subs']
 
 
+def group_names():
+    """Ranked expression names for the group tiers, e.g. Group T1."""
+    return [f'Group {tier}' for tier in GROUP_SCORES]
+
+
+def priority_names():
+    return [f'Group {tier}' for tier in PRIORITY_TIERS]
+
+
 def has_priority(profile):
-    return bool(PROFILES[profile]['priority'] or PROFILES[profile]['priority_shared'])
+    return any(PROFILES[profile]['groups'][tier] for tier in PRIORITY_TIERS)
 
 
 def expressions(profile):
@@ -375,25 +412,26 @@ def expressions(profile):
         skip = f'merge({JUNK}, {rse(*tiers[:i])})' if i else JUNK
         result.append({'expression': f'/*{name}*/ negate({skip}, {streams})', 'score': score, 'enabled': True})
 
-    # Priority groups. Not limited to the tiers above: BARNEFiLM only releases
+    # Group tiers. Not limited to the tiers above: BARNEFiLM only releases
     # Norwegian dubs, which would otherwise get no boost at all.
-    if has_priority(profile):
+    markers = ['Nordic Tag', 'Nordic Subs'] + [
+        f'{name}{kind}' for name in LANGUAGES for kind in (' Audio', '+English Codes', ' Codes', ' Subs')
+    ]
+    for tier, score in GROUP_SCORES.items():
         parts = []
-        if PROFILES[profile]['priority']:
-            parts.append(matched(f'{main} Priority Groups'))
-        if PROFILES[profile]['priority_shared']:
-            markers = ['Nordic Tag', 'Nordic Subs'] + [
-                f'{name}{kind}' for name in LANGUAGES
-                for kind in (' Audio', '+English Codes', ' Codes', ' Subs')
-            ]
-            parts.append(matched(*markers, streams=matched(f'{main} Priority Groups (Shared Name)')))
+        if PROFILES[profile]['groups'][tier]:
+            parts.append(matched(f'{main} Group {tier}'))
+        if tier == 'T3':
+            parts.append(matched(*markers, streams=matched('Shared Name Groups')))
+        if not parts:
+            continue
         streams = f"merge({', '.join(parts)})" if len(parts) > 1 else parts[0]
         result.append({
-            'expression': f'/*Priority Group*/ negate({JUNK}, {streams})', 'score': 10000, 'enabled': True,
+            'expression': f'/*Group {tier}*/ negate({JUNK}, {streams})', 'score': score, 'enabled': True,
         })
 
     # Nordic dub of a foreign title (no English/multi marker). Off by default.
-    taken = tiers + (['Priority Group'] if has_priority(profile) else [])
+    taken = tiers + (priority_names() if has_priority(profile) else [])
     result.append({
         'expression': (
             f'/*Nordic Dub*/ {original(*LANGUAGES)} ? [] : '
@@ -414,16 +452,17 @@ def expressions(profile):
 # the upstream buckets, mirroring Tamtaro's own PSE layout.
 # ---------------------------------------------------------------------------
 def preferred_expressions(profile):
-    buckets = tier_names(profile) + (['Priority Group'] if has_priority(profile) else []) + ['Nordic Dub']
+    # The "Priority Group" bucket takes T1 and T2 groups; T3 has no bucket.
+    buckets = [(name, [name]) for name in tier_names(profile)]
+    if has_priority(profile):
+        buckets.append(('Priority Group', priority_names()))
+    buckets.append(('Nordic Dub', ['Nordic Dub']))
     return [
         {'expression': f'/*#{HEADER}*/ []', 'enabled': True},
         {'expression': '/*#Nordic → Rest. Uses "Stream Expressions" in Sort Order*/ []', 'enabled': True},
     ] + [
-        {
-            'expression': f"/*{name}*/ negate(type(uncached(streams),'debrid'), rseMatched(streams, '{name}'))",
-            'enabled': True,
-        }
-        for name in buckets
+        {'expression': f"/*{name}*/ negate(type(uncached(streams),'debrid'), {rse(*names)})", 'enabled': True}
+        for name, names in buckets
     ]
 
 

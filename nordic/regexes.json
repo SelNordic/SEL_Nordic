@@ -1,6 +1,6 @@
 [
   {
-    "name": "𝙽𝚘𝚛𝚍𝚒𝚌 𝚁𝚎𝚕𝚎𝚊𝚜𝚎𝚜 v1.0.0 [github.com/SelNordic/SEL_Nordic]",
+    "name": "𝙽𝚘𝚛𝚍𝚒𝚌 𝚁𝚎𝚕𝚎𝚊𝚜𝚎𝚜 v1.1.0 [github.com/SelNordic/SEL_Nordic]",
     "pattern": "/^(?!)$/i",
     "score": 0
   },
@@ -110,12 +110,52 @@
     "score": 0
   },
   {
-    "name": "Norwegian Priority Groups",
-    "pattern": "/-(?:BARNEFiLM|CiUHD|DUMMESCHWEDEN|EGEN|GRANiTEN|NORViNE|VideoGod|YOLAND)(?:\\(\\d+\\))?(?:\\.[a-z0-9]{2,4})?(?:-(?:RP|1|NZBGeek|\\[N-Z-B\\]|Obfuscated|Obfuscation|Scrambled|sample|Pre|postbot|xpost|Rakuv[a-z0-9]*|WhiteRev|BUYMORE|AsRequested|AlternativeToRequested|GEROV|Z0iDS3N|Chamele0n|4P|4Planet|AlteZachen|RePACKPOST|FTP|xpo))*(?:\\.[a-z0-9]{2,4})?$/i",
+    "name": "Norwegian Group T1",
+    "pattern": "/-(?:CiUHD|EGEN|NORViNE)(?:\\(\\d+\\))?(?:\\.[a-z0-9]{2,4})?(?:-(?:RP|1|NZBGeek|\\[N-Z-B\\]|Obfuscated|Obfuscation|Scrambled|sample|Pre|postbot|xpost|Rakuv[a-z0-9]*|WhiteRev|BUYMORE|AsRequested|AlternativeToRequested|GEROV|Z0iDS3N|Chamele0n|4P|4Planet|AlteZachen|RePACKPOST|FTP|xpo))*(?:\\.[a-z0-9]{2,4})?$/i",
     "score": 0
   },
   {
-    "name": "Norwegian Priority Groups (Shared Name)",
+    "name": "Norwegian Group T2",
+    "pattern": "/-(?:BARNEFiLM|DUMMESCHWEDEN|GRANiTEN|VideoGod|YOLAND)(?:\\(\\d+\\))?(?:\\.[a-z0-9]{2,4})?(?:-(?:RP|1|NZBGeek|\\[N-Z-B\\]|Obfuscated|Obfuscation|Scrambled|sample|Pre|postbot|xpost|Rakuv[a-z0-9]*|WhiteRev|BUYMORE|AsRequested|AlternativeToRequested|GEROV|Z0iDS3N|Chamele0n|4P|4Planet|AlteZachen|RePACKPOST|FTP|xpo))*(?:\\.[a-z0-9]{2,4})?$/i",
+    "score": 0
+  },
+  {
+    "name": "Norwegian Group T3",
+    "pattern": "/-(?:ANKERHANSEN|BAKFYLLA|CURRYKETCHUP|ELIMINERING|HENRETTELSE|KOSEKVELD|LEiEFiLM|LUSEKOFTA|NORKiDS|NORSTREAM|PRUTTEGUTT|SMAAPLUKK|WAEGGA|AVRATTNING|DECAPiTATiON|NORUSH|OLLONBORRE|SWEKiDS|BALLIN|DANES|DKD|DKiDS|HYGGE|INDKAST|SKANK|TVBYEN|EXEKVERING)(?:\\(\\d+\\))?(?:\\.[a-z0-9]{2,4})?(?:-(?:RP|1|NZBGeek|\\[N-Z-B\\]|Obfuscated|Obfuscation|Scrambled|sample|Pre|postbot|xpost|Rakuv[a-z0-9]*|WhiteRev|BUYMORE|AsRequested|AlternativeToRequested|GEROV|Z0iDS3N|Chamele0n|4P|4Planet|AlteZachen|RePACKPOST|FTP|xpo))*(?:\\.[a-z0-9]{2,4})?$/i",
+    "score": 0
+  },
+  {
+    "name": "Swedish Group T1",
+    "pattern": "/-(?:CiUHD|EGEN|NORViNE)(?:\\(\\d+\\))?(?:\\.[a-z0-9]{2,4})?(?:-(?:RP|1|NZBGeek|\\[N-Z-B\\]|Obfuscated|Obfuscation|Scrambled|sample|Pre|postbot|xpost|Rakuv[a-z0-9]*|WhiteRev|BUYMORE|AsRequested|AlternativeToRequested|GEROV|Z0iDS3N|Chamele0n|4P|4Planet|AlteZachen|RePACKPOST|FTP|xpo))*(?:\\.[a-z0-9]{2,4})?$/i",
+    "score": 0
+  },
+  {
+    "name": "Swedish Group T2",
+    "pattern": "/-(?:DUMMESCHWEDEN|GRANiTEN|OLLONBORRE|VideoGod|YOLAND)(?:\\(\\d+\\))?(?:\\.[a-z0-9]{2,4})?(?:-(?:RP|1|NZBGeek|\\[N-Z-B\\]|Obfuscated|Obfuscation|Scrambled|sample|Pre|postbot|xpost|Rakuv[a-z0-9]*|WhiteRev|BUYMORE|AsRequested|AlternativeToRequested|GEROV|Z0iDS3N|Chamele0n|4P|4Planet|AlteZachen|RePACKPOST|FTP|xpo))*(?:\\.[a-z0-9]{2,4})?$/i",
+    "score": 0
+  },
+  {
+    "name": "Swedish Group T3",
+    "pattern": "/-(?:ANKERHANSEN|BAKFYLLA|CURRYKETCHUP|ELIMINERING|HENRETTELSE|KOSEKVELD|LEiEFiLM|LUSEKOFTA|NORKiDS|NORSTREAM|PRUTTEGUTT|SMAAPLUKK|WAEGGA|AVRATTNING|DECAPiTATiON|NORUSH|SWEKiDS|BALLIN|DANES|DKD|DKiDS|HYGGE|INDKAST|SKANK|TVBYEN|EXEKVERING)(?:\\(\\d+\\))?(?:\\.[a-z0-9]{2,4})?(?:-(?:RP|1|NZBGeek|\\[N-Z-B\\]|Obfuscated|Obfuscation|Scrambled|sample|Pre|postbot|xpost|Rakuv[a-z0-9]*|WhiteRev|BUYMORE|AsRequested|AlternativeToRequested|GEROV|Z0iDS3N|Chamele0n|4P|4Planet|AlteZachen|RePACKPOST|FTP|xpo))*(?:\\.[a-z0-9]{2,4})?$/i",
+    "score": 0
+  },
+  {
+    "name": "Danish Group T1",
+    "pattern": "/-(?:CiUHD|EGEN|NORViNE)(?:\\(\\d+\\))?(?:\\.[a-z0-9]{2,4})?(?:-(?:RP|1|NZBGeek|\\[N-Z-B\\]|Obfuscated|Obfuscation|Scrambled|sample|Pre|postbot|xpost|Rakuv[a-z0-9]*|WhiteRev|BUYMORE|AsRequested|AlternativeToRequested|GEROV|Z0iDS3N|Chamele0n|4P|4Planet|AlteZachen|RePACKPOST|FTP|xpo))*(?:\\.[a-z0-9]{2,4})?$/i",
+    "score": 0
+  },
+  {
+    "name": "Danish Group T2",
+    "pattern": "/-(?:BALLIN|DUMMESCHWEDEN|GRANiTEN|VideoGod|YOLAND)(?:\\(\\d+\\))?(?:\\.[a-z0-9]{2,4})?(?:-(?:RP|1|NZBGeek|\\[N-Z-B\\]|Obfuscated|Obfuscation|Scrambled|sample|Pre|postbot|xpost|Rakuv[a-z0-9]*|WhiteRev|BUYMORE|AsRequested|AlternativeToRequested|GEROV|Z0iDS3N|Chamele0n|4P|4Planet|AlteZachen|RePACKPOST|FTP|xpo))*(?:\\.[a-z0-9]{2,4})?$/i",
+    "score": 0
+  },
+  {
+    "name": "Danish Group T3",
+    "pattern": "/-(?:ANKERHANSEN|BAKFYLLA|CURRYKETCHUP|ELIMINERING|HENRETTELSE|KOSEKVELD|LEiEFiLM|LUSEKOFTA|NORKiDS|NORSTREAM|PRUTTEGUTT|SMAAPLUKK|WAEGGA|AVRATTNING|DECAPiTATiON|NORUSH|OLLONBORRE|SWEKiDS|DANES|DKD|DKiDS|HYGGE|INDKAST|SKANK|TVBYEN|EXEKVERING)(?:\\(\\d+\\))?(?:\\.[a-z0-9]{2,4})?(?:-(?:RP|1|NZBGeek|\\[N-Z-B\\]|Obfuscated|Obfuscation|Scrambled|sample|Pre|postbot|xpost|Rakuv[a-z0-9]*|WhiteRev|BUYMORE|AsRequested|AlternativeToRequested|GEROV|Z0iDS3N|Chamele0n|4P|4Planet|AlteZachen|RePACKPOST|FTP|xpo))*(?:\\.[a-z0-9]{2,4})?$/i",
+    "score": 0
+  },
+  {
+    "name": "Shared Name Groups",
     "pattern": "/-(?:PANDEMONiUM|RARE)(?:\\(\\d+\\))?(?:\\.[a-z0-9]{2,4})?(?:-(?:RP|1|NZBGeek|\\[N-Z-B\\]|Obfuscated|Obfuscation|Scrambled|sample|Pre|postbot|xpost|Rakuv[a-z0-9]*|WhiteRev|BUYMORE|AsRequested|AlternativeToRequested|GEROV|Z0iDS3N|Chamele0n|4P|4Planet|AlteZachen|RePACKPOST|FTP|xpo))*(?:\\.[a-z0-9]{2,4})?$/i",
     "score": 0
   }

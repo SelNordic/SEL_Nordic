@@ -26,7 +26,7 @@ The main language is the one the version is named after. The other two rank equa
 |---|---|---|
 | **1. Nordic multi-audio** | A Nordic language plus English in the file's actual audio tracks or in a code list, a Nordic tag together with English or multi audio, a Nordic-language release of a Nordic-original title, an untagged release of a title originally in the main language, or any Nordic-original title with `NORDiC` or subs in the main language | `Movie.2023.NORDiC.ENG.1080p…`, `…NOR.ENG.DDP5.1…`, `Adventure.Film.2014.NORWEGiAN…` |
 | **2. Nordic subs** | `NORDiC` on its own (original audio + Nordic subs), `NORDICSUBS`, `NORSUB`, `SWESUB`, `DKsubs`, Nordic code lists (`NO.SWE.DK`) | `The.Driver.1978.NORDiC.PAL.DVDR-TWA` |
-| **3. Priority groups** (Norwegian version only) | Anything else from the groups below, including Norwegian dubs | `Family.Movie.2024.NORWEGiAN…-BARNEFiLM` |
+| **3. Priority groups** | Anything else from T1 and T2 groups (below), including dubs from T2 groups in the version's own language | `Family.Movie.2024.NORWEGiAN…-BARNEFiLM` |
 | 4. Everything else | Tamtaro's normal order (resolution → quality → SEL score → …) | |
 
 In tiers 1 and 2, the main language ranks above the other two. `NORDiC` usually includes all three
@@ -37,19 +37,32 @@ Norwegian in the Norwegian one.
 With *Always on top*, each is its own sort bucket, so this holds regardless of resolution or score. With
 *Within resolution/quality* only scores are used. Upstream scores add up (Atmos alone is 5000), so the
 tier order isn't guaranteed there. The tags show up in the formatter's `rseMatched` line. In the
-Norwegian version they're `NO Multi`, `SE/DK Multi`, `NO Subs`, `SE/DK Subs` and `Priority Group`.
+Norwegian version they're `NO Multi`, `SE/DK Multi`, `NO Subs`, `SE/DK Subs` and `Priority Group`, plus
+`Group T1`, `Group T2` or `Group T3` for the release group.
 
-### Priority groups
+### Group tiers
 
-**Norwegian:** BARNEFiLM, CiUHD, DUMMESCHWEDEN, EGEN, GRANiTEN, NORViNE, PANDEMONiUM, RARE, VideoGod, YOLAND
+Release groups are ranked in tiers, the way Vidhin ranks English groups.
 
-**Swedish and Danish:** none yet. Suggestions are welcome as issues. Priority groups are boosted even
-when they release dubs, so each version needs its own list.
+| Tier | Bonus | Groups |
+|---|---|---|
+| **T1** | +10000 | CiUHD, EGEN, NORViNE |
+| **T2** | +9900 | DUMMESCHWEDEN, GRANiTEN, VideoGod, YOLAND, plus BARNEFiLM (Norwegian version), OLLONBORRE (Swedish) and BALLIN (Danish) |
+| **T3** | +1000 | Scene WEB groups: ANKERHANSEN, AVRATTNING, BAKFYLLA, BALLIN, CURRYKETCHUP, DANES, DECAPiTATiON, DKD, DKiDS, ELIMINERING, EXEKVERING, HENRETTELSE, HYGGE, INDKAST, KOSEKVELD, LEiEFiLM, LUSEKOFTA, NORKiDS, NORSTREAM, NORUSH, OLLONBORRE, PRUTTEGUTT, SKANK, SMAAPLUKK, SWEKiDS, TVBYEN, WAEGGA. Also PANDEMONiUM and RARE |
 
-They get +10000, so within a tier they win at the same resolution and quality. Resolution and quality
-still come first: a 2160p release from another group beats a 1080p EGEN release in the same tier.
-Their other releases go in tier 3. PANDEMONiUM and RARE share their names with unrelated non-Nordic
-groups, so they only count when the name also has a Nordic tag.
+A group promoted to T2 in one version is only T2 there. T1 and T2 groups are boosted even when they
+release dubs or leave out the language tag, and have their own sort bucket (tier 3 above). T3 groups
+only get a small bonus and no bucket.
+
+The bonus only decides between releases of the same resolution and quality, because Tamtaro sorts by
+those first: a 2160p release from a T3 group beats a 1080p EGEN release in the same tier. Audio scores
+add up too (Atmos alone is 5000), so a 100-point gap between T1 and T2 rarely beats a better audio
+track. PANDEMONiUM and RARE share their names with unrelated non-Nordic groups, so they only count when
+the name also has a Nordic tag.
+
+Scene groups that release HDTV, SD or mostly sports (ALTiTV, CCCAM, DiViSiON, FELTET, FRiSPARK, iMCARE,
+NORPiLT, SKRiTT, sweHD, TvNORGE) get no tier. Tamtaro already ranks those sources lower. Suggestions for
+the tiers are welcome as issues.
 
 Some things the template takes care of:
 
@@ -108,7 +121,7 @@ The wizard asks the same questions as Tamtaro's template, plus:
 | File | Synced into | Purpose |
 |---|---|---|
 | [`nordic/regexes.json`](nordic/regexes.json) | Ranked regexes | Shared by all versions. Names Nordic tags, subtitle tags, code lists and release groups (score 0, used by the SELs) |
-| `nordic/<version>/expressions.json` | Ranked stream expressions | Scores the tiers. Each stream matches at most one language tier. The priority group bonus or the optional dub score can be added |
+| `nordic/<version>/expressions.json` | Ranked stream expressions | Scores the tiers. Each stream matches at most one language tier. The group tier bonus or the optional dub score can be added |
 | `nordic/<version>/preferred-expressions.json` | Preferred stream expressions | Placed **before** Tamtaro's PSEs. The `Stream Expressions` sort key runs before resolution, so these buckets put Nordic releases on top |
 | `template/<version>.json` | Template wizard | Tamtaro's template plus the patch in [`build/build_template.py`](build/build_template.py) |
 
@@ -140,7 +153,7 @@ days without activity, so the workflow adds an empty commit if there hasn't been
 
 ### Release groups
 
-Apart from the priority groups, group lists are only a fallback for releases without a language tag. Every fallback group tagged a Nordic
+Apart from the group tiers, these language lists are only a fallback for releases without a language tag. Every fallback group tagged a Nordic
 language on **all** of its 100 most recent releases on PreDB (sampled 2026-11-30). Mixed-language groups
 such as HDNORDiC, NORDiCHD, TUSAHD, TWA and PRiNCE are deliberately left out, because their untagged
 releases are often not Nordic.

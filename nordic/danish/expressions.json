@@ -1,6 +1,6 @@
 [
   {
-    "expression": "/*#𝙽𝚘𝚛𝚍𝚒𝚌 𝚁𝚎𝚕𝚎𝚊𝚜𝚎𝚜 v1.0.0 [github.com/SelNordic/SEL_Nordic]*/ []",
+    "expression": "/*#𝙽𝚘𝚛𝚍𝚒𝚌 𝚁𝚎𝚕𝚎𝚊𝚜𝚎𝚜 v1.1.0 [github.com/SelNordic/SEL_Nordic]*/ []",
     "score": 0,
     "enabled": true
   },
@@ -25,7 +25,22 @@
     "enabled": true
   },
   {
-    "expression": "/*Nordic Dub*/ (originalLanguage == 'Norwegian' or originalLanguage == 'Swedish' or originalLanguage == 'Danish') ? [] : negate(merge(merge((queryType == 'movie' ? regexMatched(streams, 'LQ (Radarr)', 'LQ (Release Title) (Radarr)', 'Extras (Radarr)', 'Generated Dynamic HDR') : []), (queryType == 'series' ? regexMatched(streams, 'LQ (Sonarr)', 'LQ (Release Title) (Sonarr)', 'Extras (Sonarr)') : []), (isAnime ? [] : regexMatched(streams, 'BR-DISK', 'Upscaled', '3D'))), rseMatched(streams, 'DK Multi', 'NO/SE Multi', 'DK Subs', 'NO/SE Subs')), merge(regexMatched(streams, 'Danish Audio', 'Danish Groups'), regexMatched(streams, 'Norwegian Audio', 'Swedish Audio', 'Norwegian Groups', 'Swedish Groups', 'Mixed Nordic Groups')))",
+    "expression": "/*Group T1*/ negate(merge((queryType == 'movie' ? regexMatched(streams, 'LQ (Radarr)', 'LQ (Release Title) (Radarr)', 'Extras (Radarr)', 'Generated Dynamic HDR') : []), (queryType == 'series' ? regexMatched(streams, 'LQ (Sonarr)', 'LQ (Release Title) (Sonarr)', 'Extras (Sonarr)') : []), (isAnime ? [] : regexMatched(streams, 'BR-DISK', 'Upscaled', '3D'))), regexMatched(streams, 'Danish Group T1'))",
+    "score": 10000,
+    "enabled": true
+  },
+  {
+    "expression": "/*Group T2*/ negate(merge((queryType == 'movie' ? regexMatched(streams, 'LQ (Radarr)', 'LQ (Release Title) (Radarr)', 'Extras (Radarr)', 'Generated Dynamic HDR') : []), (queryType == 'series' ? regexMatched(streams, 'LQ (Sonarr)', 'LQ (Release Title) (Sonarr)', 'Extras (Sonarr)') : []), (isAnime ? [] : regexMatched(streams, 'BR-DISK', 'Upscaled', '3D'))), regexMatched(streams, 'Danish Group T2'))",
+    "score": 9900,
+    "enabled": true
+  },
+  {
+    "expression": "/*Group T3*/ negate(merge((queryType == 'movie' ? regexMatched(streams, 'LQ (Radarr)', 'LQ (Release Title) (Radarr)', 'Extras (Radarr)', 'Generated Dynamic HDR') : []), (queryType == 'series' ? regexMatched(streams, 'LQ (Sonarr)', 'LQ (Release Title) (Sonarr)', 'Extras (Sonarr)') : []), (isAnime ? [] : regexMatched(streams, 'BR-DISK', 'Upscaled', '3D'))), merge(regexMatched(streams, 'Danish Group T3'), regexMatched(regexMatched(streams, 'Shared Name Groups'), 'Nordic Tag', 'Nordic Subs', 'Norwegian Audio', 'Norwegian+English Codes', 'Norwegian Codes', 'Norwegian Subs', 'Swedish Audio', 'Swedish+English Codes', 'Swedish Codes', 'Swedish Subs', 'Danish Audio', 'Danish+English Codes', 'Danish Codes', 'Danish Subs')))",
+    "score": 1000,
+    "enabled": true
+  },
+  {
+    "expression": "/*Nordic Dub*/ (originalLanguage == 'Norwegian' or originalLanguage == 'Swedish' or originalLanguage == 'Danish') ? [] : negate(merge(merge((queryType == 'movie' ? regexMatched(streams, 'LQ (Radarr)', 'LQ (Release Title) (Radarr)', 'Extras (Radarr)', 'Generated Dynamic HDR') : []), (queryType == 'series' ? regexMatched(streams, 'LQ (Sonarr)', 'LQ (Release Title) (Sonarr)', 'Extras (Sonarr)') : []), (isAnime ? [] : regexMatched(streams, 'BR-DISK', 'Upscaled', '3D'))), rseMatched(streams, 'DK Multi', 'NO/SE Multi', 'DK Subs', 'NO/SE Subs', 'Group T1', 'Group T2')), merge(regexMatched(streams, 'Danish Audio', 'Danish Groups'), regexMatched(streams, 'Norwegian Audio', 'Swedish Audio', 'Norwegian Groups', 'Swedish Groups', 'Mixed Nordic Groups')))",
     "score": 9000,
     "enabled": false
   }

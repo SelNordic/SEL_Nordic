@@ -1,6 +1,6 @@
 [
   {
-    "expression": "/*#𝙽𝚘𝚛𝚍𝚒𝚌 𝚁𝚎𝚕𝚎𝚊𝚜𝚎𝚜 v1.0.0 [github.com/SelNordic/SEL_Nordic]*/ []",
+    "expression": "/*#𝙽𝚘𝚛𝚍𝚒𝚌 𝚁𝚎𝚕𝚎𝚊𝚜𝚎𝚜 v1.1.0 [github.com/SelNordic/SEL_Nordic]*/ []",
     "enabled": true
   },
   {
@@ -21,6 +21,10 @@
   },
   {
     "expression": "/*NO/SE Subs*/ negate(type(uncached(streams),'debrid'), rseMatched(streams, 'NO/SE Subs'))",
+    "enabled": true
+  },
+  {
+    "expression": "/*Priority Group*/ negate(type(uncached(streams),'debrid'), rseMatched(streams, 'Group T1', 'Group T2'))",
     "enabled": true
   },
   {

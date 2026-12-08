@@ -11,8 +11,9 @@ Names with an episode or season marker are treated as series.
 
 Case fields: name, orig (original language), the expected bucket for each
 profile (norwegian, swedish, danish; null for none; "Nordic Dub" also checks
-that it's null while dubs are off), and optionally group (profiles that should
-give the Priority Group bonus) and the stubs above.
+that it's null while dubs are off), and optionally group (the group tier, "T1",
+"T2" or "T3", as one value for every profile or per profile) and the stubs
+above.
 
 It also checks regex matches against tests/expected-matches.json (pass
 --update to regenerate it), which tests/test_regexes.mjs uses to confirm
@@ -177,7 +178,10 @@ def evaluate(case, matched, files, regex_names, dubs):
 
 def check(case, matched, profile, files, regex_names):
     """Returns a description of what's wrong, or None."""
-    expected, group = case[profile], profile in case.get('group', [])
+    expected = case[profile]
+    group = case.get('group')
+    group = group.get(profile) if isinstance(group, dict) else group
+    group_names = set(nordic.group_names())
     scores = {
         re.match(r'/\*\s*(.*?)\s*\*/', item['expression']).group(1): item['score']
         for item in files['expressions']
@@ -187,14 +191,14 @@ def check(case, matched, profile, files, regex_names):
     expected_default = None if expected == 'Nordic Dub' else expected
     expected_score = (
         (scores[expected] if expected and expected != 'Priority Group' else 0)
-        + (scores['Priority Group'] if group else 0)
+        + (scores[f'Group {group}'] if group else 0)
     )
-    tiers = rse - {'Priority Group', 'Nordic Dub'}
+    tiers = rse - group_names - {'Nordic Dub'}
     if (
         got == expected
         and default == expected_default
-        and ('Priority Group' in rse) == group
-        and not ({'Priority Group', 'Nordic Dub'} <= rse)
+        and rse & group_names == ({f'Group {group}'} if group else set())
+        and not (rse & set(nordic.priority_names()) and 'Nordic Dub' in rse)
         and score == expected_score
         and len(tiers) <= 1
     ):
