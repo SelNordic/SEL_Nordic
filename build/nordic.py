@@ -20,7 +20,7 @@ import pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / 'nordic'
-VERSION = '1.1.0'
+VERSION = '1.2.0'
 
 # ---------------------------------------------------------------------------
 # Building blocks
@@ -212,6 +212,8 @@ def subtitles(language):
 #          tag, and have their own "Priority Group" sort bucket.
 #   T3     scene WEB groups that tag a Nordic language on everything. Only a
 #          small bonus, so they don't join the priority bucket.
+# T1 and T2 are the P2P groups, plus scene groups that cover something no one
+# else does (Norwegian dubs of kids' films and series).
 # Scene groups that release HDTV, SD or mostly sports (ALTiTV, NORPiLT, SKRiTT,
 # TvNORGE, CCCAM, sweHD, DiViSiON, FELTET, FRiSPARK, iMCARE) get no tier;
 # Tamtaro already ranks those sources lower. Names in SHARED_NAME_GROUPS are
@@ -232,7 +234,8 @@ T3_GROUPS = [
     # Norwegian and Swedish
     'EXEKVERING',
 ]
-SHARED_NAME_GROUPS = ['PANDEMONiUM', 'RARE']  # T3 in every version
+SHARED_NAME_GROUPS = ['PANDEMONiUM', 'RARE']  # Nordic P2P groups
+SHARED_NAME_TIER = 'T2'
 
 
 def _tiers(t2_extra):
@@ -244,11 +247,11 @@ def _tiers(t2_extra):
     }
 
 
-# BARNEFiLM only releases Norwegian dubs, so it's only a priority group in the
-# Norwegian version. OLLONBORRE and BALLIN are the strongest current scene
+# BARNEFiLM and NORKiDS release Norwegian dubs of kids' films and series, so
+# they're only priority groups in the Norwegian version. OLLONBORRE and BALLIN are the strongest current scene
 # groups in their own language (1080p/2160p WEB, active in 2026).
 PROFILES = {
-    'norwegian': {'language': 'Norwegian', 'groups': _tiers(['BARNEFiLM'])},
+    'norwegian': {'language': 'Norwegian', 'groups': _tiers(['BARNEFiLM', 'NORKiDS'])},
     'swedish': {'language': 'Swedish', 'groups': _tiers(['OLLONBORRE'])},
     'danish': {'language': 'Danish', 'groups': _tiers(['BALLIN'])},
 }
@@ -421,7 +424,7 @@ def expressions(profile):
         parts = []
         if PROFILES[profile]['groups'][tier]:
             parts.append(matched(f'{main} Group {tier}'))
-        if tier == 'T3':
+        if tier == SHARED_NAME_TIER:
             parts.append(matched(*markers, streams=matched('Shared Name Groups')))
         if not parts:
             continue

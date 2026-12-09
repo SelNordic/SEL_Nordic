@@ -6,6 +6,14 @@ and are picked up automatically. AIOStreams only accepts plain `X.Y.Z` versions,
 are Tamtaro's with a two-digit revision added to the last number: Tamtaro 3.2.13 + revision 1 =
 **3.2.1301**. Automatic updates aren't listed here.
 
+## Template 3.2.1304 and Nordic files v1.2.0
+
+- PANDEMONiUM and RARE moved from T3 to T2, since they're Nordic P2P groups. They still only count
+  when the name also has a Nordic tag.
+- NORKiDS moved to T2 in the Norwegian version, like BARNEFiLM: Norwegian dubs of kids' series now
+  get the priority sort bucket there.
+- The changes arrive with the daily sync, and the template version only changes the header.
+
 ## Template 3.2.1303 and Nordic files v1.1.0
 
 - Release groups are now ranked in tiers, like Vidhin's English groups: T1 (+10000), T2 (+9900) and

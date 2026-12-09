@@ -7,7 +7,7 @@
   {"name": "Movie (2023) [1080p] [NORDIC.ENG] [WEB-DL]", "orig": "English", "norwegian": "NO Multi", "swedish": "SE Multi", "danish": "DK Multi"},
   {"name": "Movie_2023_NORDiC_ENG_1080p_WEB-DL", "orig": "English", "norwegian": "NO Multi", "swedish": "SE Multi", "danish": "DK Multi"},
   {"name": "Adventure.Film.2014.NORWEGiAN.1080p.BluRay.X264-HDNORDiC", "orig": "Norwegian", "norwegian": "NO Multi", "swedish": "NO/DK Multi", "danish": "NO/SE Multi"},
-  {"name": "Its.Andrew.S01E01.NORWEGiAN.1080p.WEB.h264-NORKiDS", "orig": "Norwegian", "norwegian": "NO Multi", "swedish": "NO/DK Multi", "danish": "NO/SE Multi", "group": "T3"},
+  {"name": "Its.Andrew.S01E01.NORWEGiAN.1080p.WEB.h264-NORKiDS", "orig": "Norwegian", "norwegian": "NO Multi", "swedish": "NO/DK Multi", "danish": "NO/SE Multi", "group": {"norwegian": "T2", "swedish": "T3", "danish": "T3"}},
   {"name": "Example.Series.S02E05.NORWEGiAN.720p.WEB.h264-BAKFYLLA", "orig": "Norwegian", "norwegian": "NO Multi", "swedish": "NO/DK Multi", "danish": "NO/SE Multi", "group": "T3"},
   {"name": "Kodenavn.Hunter.EP06.PDTV.XviD.NORWEGiAN-MELSOM", "orig": "Norwegian", "norwegian": "NO Multi", "swedish": "NO/DK Multi", "danish": "NO/SE Multi"},
   {"name": "Nytt.Paa.Nytt.S54E10.720p.WEB.h264-LUSEKOFTA", "orig": "Norwegian", "norwegian": "NO Multi", "swedish": "NO/DK Multi", "danish": "NO/SE Multi", "group": "T3"},
@@ -25,7 +25,7 @@
   {"name": "Movie.2023.ENG.NORDiC.SUBS.1080p.WEB-DL.H.264-GRP", "orig": "English", "norwegian": "NO Subs", "swedish": "SE Subs", "danish": "DK Subs"},
   {"name": "Movie.2019.1080p.BluRay.x264.SWESUB-GRP", "orig": "English", "norwegian": "SE/DK Subs", "swedish": "SE Subs", "danish": "NO/SE Subs"},
   {"name": "Movie.2019.1080p.BluRay.x264.DKsubs-GRP", "orig": "English", "norwegian": "SE/DK Subs", "swedish": "NO/DK Subs", "danish": "DK Subs"},
-  {"name": "Its.Andrew.S01E01.NORWEGiAN.1080p.WEB.h264-NORKiDS", "orig": "English", "norwegian": "Nordic Dub", "swedish": "Nordic Dub", "danish": "Nordic Dub", "group": "T3"},
+  {"name": "Its.Andrew.S01E01.NORWEGiAN.1080p.WEB.h264-NORKiDS", "orig": "English", "norwegian": "Priority Group", "swedish": "Nordic Dub", "danish": "Nordic Dub", "group": {"norwegian": "T2", "swedish": "T3", "danish": "T3"}},
   {"name": "The.Loud.House.S03E03.SWEDiSH.1080p.WEB.x264-SWEKiDS", "orig": "English", "norwegian": "Nordic Dub", "swedish": "Nordic Dub", "danish": "Nordic Dub", "group": "T3"},
   {"name": "Nordic.Murders.S01E09.SUBBED.1080p.WEB.H264-SKYFiRE", "orig": "German", "norwegian": null, "swedish": null, "danish": null},
   {"name": "Norwegian.Democrazy.2024.1080p.WEB.H264-CBFM", "orig": "Norwegian", "norwegian": "NO Multi", "swedish": null, "danish": null, "langs": ["Unknown"]},
@@ -60,8 +60,8 @@
   {"name": "Movie.2024.NORDiC.1080p.BluRay.x264-DUMMESCHWEDEN.mkv", "orig": "English", "norwegian": "NO Subs", "swedish": "SE Subs", "danish": "DK Subs", "group": "T2"},
   {"name": "Movie.2024.NORDiC.1080p.BluRay.x264-VideoGod.mkv", "orig": "English", "norwegian": "NO Subs", "swedish": "SE Subs", "danish": "DK Subs", "group": "T2"},
   {"name": "Movie.2024.NORDiC.1080p.BluRay.x264-YOLAND.mkv", "orig": "English", "norwegian": "NO Subs", "swedish": "SE Subs", "danish": "DK Subs", "group": "T2"},
-  {"name": "Movie.2024.NORDiC.ENG.1080p.BluRay.x264-PANDEMONiUM", "orig": "English", "norwegian": "NO Multi", "swedish": "SE Multi", "danish": "DK Multi", "group": "T3"},
-  {"name": "Movie.2024.NORDiC.ENG.1080p.BluRay.x264-RARE", "orig": "English", "norwegian": "NO Multi", "swedish": "SE Multi", "danish": "DK Multi", "group": "T3"},
+  {"name": "Movie.2024.NORDiC.ENG.1080p.BluRay.x264-PANDEMONiUM", "orig": "English", "norwegian": "NO Multi", "swedish": "SE Multi", "danish": "DK Multi", "group": "T2"},
+  {"name": "Movie.2024.NORDiC.ENG.1080p.BluRay.x264-RARE", "orig": "English", "norwegian": "NO Multi", "swedish": "SE Multi", "danish": "DK Multi", "group": "T2"},
   {"name": "Liar.S01E06.1080p.BluRay.x264-PANDEMONiUM", "orig": "English", "norwegian": null, "swedish": null, "danish": null},
   {"name": "The.Lodger.Czech.Dubbed.DVDRIP.Xvid-RARE", "orig": "English", "norwegian": null, "swedish": null, "danish": null},
   {"name": "Movie.2024.1080p.BluRay.x264-EGEN", "orig": "English", "norwegian": "Priority Group", "swedish": "Priority Group", "danish": "Priority Group", "group": "T1"},
@@ -152,6 +152,7 @@
   {"name": "Cartoon.S01E01.SWEDiSH.1080p.WEB.h264-OLLONBORRE", "orig": "English", "norwegian": "Nordic Dub", "swedish": "Priority Group", "danish": "Nordic Dub", "group": {"norwegian": "T3", "swedish": "T2", "danish": "T3"}},
   {"name": "Cartoon.S01E01.DANiSH.1080p.WEB.h264-BALLIN", "orig": "English", "norwegian": "Nordic Dub", "swedish": "Nordic Dub", "danish": "Priority Group", "group": {"norwegian": "T3", "swedish": "T3", "danish": "T2"}},
   {"name": "Nytt.Paa.Nytt.S43E09.NORWEGIAN.720p.HDTV.x264-TvNORGE", "orig": "Norwegian", "norwegian": "NO Multi", "swedish": "NO/DK Multi", "danish": "NO/SE Multi"},
-  {"name": "Movie.2024.NORDiC.1080p.BluRay.x264-RARE", "orig": "English", "norwegian": "NO Subs", "swedish": "SE Subs", "danish": "DK Subs", "group": "T3"},
-  {"name": "Movie.2024.1080p.BluRay.x264-RARE", "orig": "English", "norwegian": null, "swedish": null, "danish": null}
+  {"name": "Movie.2024.NORDiC.1080p.BluRay.x264-RARE", "orig": "English", "norwegian": "NO Subs", "swedish": "SE Subs", "danish": "DK Subs", "group": "T2"},
+  {"name": "Movie.2024.1080p.BluRay.x264-RARE", "orig": "English", "norwegian": null, "swedish": null, "danish": null},
+  {"name": "Movie.2024.NORWEGiAN.1080p.WEB.h264-RARE", "orig": "English", "norwegian": "Priority Group", "swedish": "Priority Group", "danish": "Priority Group", "group": "T2"}
 ]

@@ -47,10 +47,11 @@ Release groups are ranked in tiers, the way Vidhin ranks English groups.
 | Tier | Bonus | Groups |
 |---|---|---|
 | **T1** | +10000 | CiUHD, EGEN, NORViNE |
-| **T2** | +9900 | DUMMESCHWEDEN, GRANiTEN, VideoGod, YOLAND, plus BARNEFiLM (Norwegian version), OLLONBORRE (Swedish) and BALLIN (Danish) |
-| **T3** | +1000 | Scene WEB groups: ANKERHANSEN, AVRATTNING, BAKFYLLA, BALLIN, CURRYKETCHUP, DANES, DECAPiTATiON, DKD, DKiDS, ELIMINERING, EXEKVERING, HENRETTELSE, HYGGE, INDKAST, KOSEKVELD, LEiEFiLM, LUSEKOFTA, NORKiDS, NORSTREAM, NORUSH, OLLONBORRE, PRUTTEGUTT, SKANK, SMAAPLUKK, SWEKiDS, TVBYEN, WAEGGA. Also PANDEMONiUM and RARE |
+| **T2** | +9900 | DUMMESCHWEDEN, GRANiTEN, PANDEMONiUM, RARE, VideoGod, YOLAND, plus BARNEFiLM and NORKiDS (Norwegian version), OLLONBORRE (Swedish) and BALLIN (Danish) |
+| **T3** | +1000 | Scene WEB groups: ANKERHANSEN, AVRATTNING, BAKFYLLA, BALLIN, CURRYKETCHUP, DANES, DECAPiTATiON, DKD, DKiDS, ELIMINERING, EXEKVERING, HENRETTELSE, HYGGE, INDKAST, KOSEKVELD, LEiEFiLM, LUSEKOFTA, NORKiDS, NORSTREAM, NORUSH, OLLONBORRE, PRUTTEGUTT, SKANK, SMAAPLUKK, SWEKiDS, TVBYEN, WAEGGA |
 
-A group promoted to T2 in one version is only T2 there. T1 and T2 groups are boosted even when they
+T1 and T2 are the P2P groups, plus scene groups that release Norwegian dubs of kids' films and series.
+A scene group promoted to T2 in one version is only T2 there. T1 and T2 groups are boosted even when they
 release dubs or leave out the language tag, and have their own sort bucket (tier 3 above). T3 groups
 only get a small bonus and no bucket.
 

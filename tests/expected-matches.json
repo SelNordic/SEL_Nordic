@@ -59,7 +59,7 @@
     "matches": [
       "Danish Group T3",
       "Norwegian Audio",
-      "Norwegian Group T3",
+      "Norwegian Group T2",
       "Norwegian Groups",
       "Swedish Group T3"
     ]
@@ -191,7 +191,7 @@
     "matches": [
       "Danish Group T3",
       "Norwegian Audio",
-      "Norwegian Group T3",
+      "Norwegian Group T2",
       "Norwegian Groups",
       "Swedish Group T3"
     ]
@@ -1046,6 +1046,13 @@
   {
     "name": "Movie.2024.1080p.BluRay.x264-RARE",
     "matches": [
+      "Shared Name Groups"
+    ]
+  },
+  {
+    "name": "Movie.2024.NORWEGiAN.1080p.WEB.h264-RARE",
+    "matches": [
+      "Norwegian Audio",
       "Shared Name Groups"
     ]
   }
