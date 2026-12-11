@@ -6,7 +6,7 @@
       "description": "[Tamtaro's Complete SEL Setup](https://git.tamtaro.de) v3.2.13 with Norwegian and other Nordic releases prioritised. See [GitHub](https://github.com/SelNordic/SEL_Nordic).\n\n * Nordic + English multi-audio (e.g. NORDiC.ENG) → Nordic subs → everything else.\n * Norwegian ranks above Swedish/Danish within each tier.\n * Choose how strongly Nordic releases are prioritised during import.\n * Everything else is Tamtaro's template with [Vidhin's Regexes](https://github.com/Vidhin05/Releases-Regex), unchanged and auto-synced.\n * **ⓘ For catalogs, check out Tamtaro's GitHub for AIOMetadata configs.**",
       "source": "external",
       "author": "SelNordic + Tamtaro",
-      "version": "3.2.1304",
+      "version": "3.2.1305",
       "category": "AIO",
       "serviceRequired": false,
       "changelogUrl": "https://raw.githubusercontent.com/SelNordic/SEL_Nordic/main/CHANGELOG.md",
@@ -3781,7 +3781,7 @@
       "preferredStreamExpressions": [
         {
           "__if": "inputs.nordicPriority == top",
-          "expression": "/*#𝙽𝚘𝚛𝚍𝚒𝚌 𝚁𝚎𝚕𝚎𝚊𝚜𝚎𝚜 v1.2.0 [github.com/SelNordic/SEL_Nordic]*/ []",
+          "expression": "/*#𝙽𝚘𝚛𝚍𝚒𝚌 𝚁𝚎𝚕𝚎𝚊𝚜𝚎𝚜 v1.3.0 [github.com/SelNordic/SEL_Nordic]*/ []",
           "enabled": true
         },
         {
@@ -3826,7 +3826,7 @@
         "__value": [
           {
             "__if": "inputs.nordicPriority != off",
-            "expression": "/*#𝙽𝚘𝚛𝚍𝚒𝚌 𝚁𝚎𝚕𝚎𝚊𝚜𝚎𝚜 v1.2.0 [github.com/SelNordic/SEL_Nordic]*/ []",
+            "expression": "/*#𝙽𝚘𝚛𝚍𝚒𝚌 𝚁𝚎𝚕𝚎𝚊𝚜𝚎𝚜 v1.3.0 [github.com/SelNordic/SEL_Nordic]*/ []",
             "score": 0,
             "enabled": true
           },

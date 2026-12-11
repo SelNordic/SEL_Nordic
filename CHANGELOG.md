@@ -6,6 +6,14 @@ and are picked up automatically. AIOStreams only accepts plain `X.Y.Z` versions,
 are Tamtaro's with a two-digit revision added to the last number: Tamtaro 3.2.13 + revision 1 =
 **3.2.1301**. Automatic updates aren't listed here.
 
+## Template 3.2.1305 and Nordic files v1.3.0
+
+- Lower group bonuses: T1 +1700 (was +10000) and T2 +1650 (was +9900), the same as Vidhin's English
+  Web T1 and T2. Before, a T1 or T2 group beat any audio or HDR advantage at the same resolution and
+  quality, and with *Within resolution/quality* it could lift a release above a better language tier.
+  T3 stays at +1000, and the Priority Group sort bucket is unchanged.
+- The changes arrive with the daily sync, and the template version only changes the header.
+
 ## Template 3.2.1304 and Nordic files v1.2.0
 
 - PANDEMONiUM and RARE moved from T3 to T2, since they're Nordic P2P groups. They still only count

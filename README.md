@@ -42,12 +42,13 @@ Norwegian version they're `NO Multi`, `SE/DK Multi`, `NO Subs`, `SE/DK Subs` and
 
 ### Group tiers
 
-Release groups are ranked in tiers, the way Vidhin ranks English groups.
+Release groups are ranked in tiers, the way Vidhin ranks English groups. T1 and T2 get the same bonus as
+Vidhin's English Web T1 and T2 groups.
 
 | Tier | Bonus | Groups |
 |---|---|---|
-| **T1** | +10000 | CiUHD, EGEN, NORViNE |
-| **T2** | +9900 | DUMMESCHWEDEN, GRANiTEN, PANDEMONiUM, RARE, VideoGod, YOLAND, plus BARNEFiLM and NORKiDS (Norwegian version), OLLONBORRE (Swedish) and BALLIN (Danish) |
+| **T1** | +1700 | CiUHD, EGEN, NORViNE |
+| **T2** | +1650 | DUMMESCHWEDEN, GRANiTEN, PANDEMONiUM, RARE, VideoGod, YOLAND, plus BARNEFiLM and NORKiDS (Norwegian version), OLLONBORRE (Swedish) and BALLIN (Danish) |
 | **T3** | +1000 | Scene WEB groups: ANKERHANSEN, AVRATTNING, BAKFYLLA, BALLIN, CURRYKETCHUP, DANES, DECAPiTATiON, DKD, DKiDS, ELIMINERING, EXEKVERING, HENRETTELSE, HYGGE, INDKAST, KOSEKVELD, LEiEFiLM, LUSEKOFTA, NORKiDS, NORSTREAM, NORUSH, OLLONBORRE, PRUTTEGUTT, SKANK, SMAAPLUKK, SWEKiDS, TVBYEN, WAEGGA |
 
 T1 and T2 are the P2P groups, plus scene groups that release Norwegian dubs of kids' films and series.
@@ -56,9 +57,9 @@ release dubs or leave out the language tag, and have their own sort bucket (tier
 only get a small bonus and no bucket.
 
 The bonus only decides between releases of the same resolution and quality, because Tamtaro sorts by
-those first: a 2160p release from a T3 group beats a 1080p EGEN release in the same tier. Audio scores
-add up too (Atmos alone is 5000), so a 100-point gap between T1 and T2 rarely beats a better audio
-track. PANDEMONiUM and RARE share their names with unrelated non-Nordic groups, so they only count when
+those first: a 2160p release from a T3 group beats a 1080p EGEN release in the same tier. Audio and
+HDR scores add up too: a T1 bonus beats DV (1000) or DD+ over plain DD, but not TrueHD Atmos (5000)
+over DD+, and the 50-point gap between T1 and T2 rarely decides anything. PANDEMONiUM and RARE share their names with unrelated non-Nordic groups, so they only count when
 the name also has a Nordic tag.
 
 Scene groups that release HDTV, SD or mostly sports (ALTiTV, CCCAM, DiViSiON, FELTET, FRiSPARK, iMCARE,

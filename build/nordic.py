@@ -20,7 +20,7 @@ import pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / 'nordic'
-VERSION = '1.2.0'
+VERSION = '1.3.0'
 
 # ---------------------------------------------------------------------------
 # Building blocks
@@ -208,8 +208,8 @@ def subtitles(language):
 # Group tiers, like Vidhin's English T1/T2/T3. Tamtaro sorts by resolution and
 # source before score, so a tier only decides between releases of the same
 # resolution and source.
-#   T1/T2  hand-picked groups. They get a large bonus even without a language
-#          tag, and have their own "Priority Group" sort bucket.
+#   T1/T2  hand-picked groups. They get a bonus even without a language tag,
+#          and have their own "Priority Group" sort bucket.
 #   T3     scene WEB groups that tag a Nordic language on everything. Only a
 #          small bonus, so they don't join the priority bucket.
 # T1 and T2 are the P2P groups, plus scene groups that cover something no one
@@ -219,7 +219,10 @@ def subtitles(language):
 # Tamtaro already ranks those sources lower. Names in SHARED_NAME_GROUPS are
 # also used by unrelated non-Nordic groups (e.g. Liar.S01E06...-PANDEMONiUM),
 # so they need a Nordic marker too.
-GROUP_SCORES = {'T1': 10000, 'T2': 9900, 'T3': 1000}
+# T1 and T2 match Vidhin's English Web T1/T2 (1700/1650), so a Nordic group
+# counts as much as a good English one: enough to beat DV (1000) or a small
+# audio step, not TrueHD Atmos over DD+.
+GROUP_SCORES = {'T1': 1700, 'T2': 1650, 'T3': 1000}
 PRIORITY_TIERS = ('T1', 'T2')
 T1_GROUPS = ['CiUHD', 'EGEN', 'NORViNE']
 T2_GROUPS = ['DUMMESCHWEDEN', 'GRANiTEN', 'VideoGod', 'YOLAND']
@@ -348,8 +351,7 @@ NOT_FOREIGN = "negate(regexMatched(streams, 'Foreign Version'), {})"
 # {stream.rseMatched} and are what the preferred expressions below refer to.
 #
 # Upstream scores add up (Atmos alone is 5000), so score gaps can't enforce the
-# tier order. The preferred expressions do that. The T1 group bonus is 10000, as
-# for upstream's French and PT-BR groups, so it outweighs audio/tier scores.
+# tier order. The preferred expressions do that.
 # ---------------------------------------------------------------------------
 def tier_names(profile):
     """The profile's tiers, best first, e.g. NO Multi, SE/DK Multi, NO Subs, SE/DK Subs."""
